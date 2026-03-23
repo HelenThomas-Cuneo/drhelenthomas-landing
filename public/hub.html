@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Helen Thomas — Healing Intelligence</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap');
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #faf8f4; color: #2d2d2d; line-height: 1.6;
+    }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 20px; }
+
+    .header {
+      text-align: center; padding: 50px 0 16px;
+      animation: fadeDown 0.6s ease-out;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #e8f0e4; color: #5a7a48;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 8px 18px; border-radius: 100px;
+    }
+
+    .hero {
+      text-align: center; padding: 24px 0 32px;
+      animation: fadeUp 0.7s ease-out;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 12px;
+    }
+    .hero h1 em { font-style: italic; color: #5a7a48; }
+    .hero p { font-size: 1rem; color: #6b6b6b; max-width: 440px; margin: 0 auto; }
+
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 32px;
+    }
+
+    .page-card {
+      background: white; border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      padding: 24px 20px; text-decoration: none; color: #2d2d2d;
+      transition: all 0.25s; border: 2px solid transparent;
+      display: flex; flex-direction: column;
+      animation: fadeUp 0.5s ease-out both;
+    }
+    .page-card:nth-child(1) { animation-delay: 0.1s; }
+    .page-card:nth-child(2) { animation-delay: 0.15s; }
+    .page-card:nth-child(3) { animation-delay: 0.2s; }
+    .page-card:nth-child(4) { animation-delay: 0.25s; }
+    .page-card:nth-child(5) { animation-delay: 0.3s; }
+    .page-card:nth-child(6) { animation-delay: 0.35s; }
+    .page-card:nth-child(7) { animation-delay: 0.4s; }
+    .page-card:nth-child(8) { animation-delay: 0.45s; }
+
+    .page-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    .page-card .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      margin-bottom: 12px;
+    }
+    .page-card h3 {
+      font-size: 0.95rem; font-weight: 700;
+      margin-bottom: 6px; line-height: 1.3;
+    }
+    .page-card p {
+      font-size: 0.78rem; color: #888; flex: 1;
+      line-height: 1.5;
+    }
+    .page-card .arrow {
+      font-size: 0.78rem; font-weight: 600; margin-top: 10px;
+      color: #7c956b;
+    }
+
+    .footer {
+      text-align: center; padding: 20px 0 30px;
+      font-size: 0.78rem; color: #aaa;
+    }
+    .footer a { color: #7c956b; text-decoration: none; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">Dr. Helen Thomas D.C.</div>
+    </div>
+    <div class="hero">
+      <h1>Choose Your <em>Healing Path</em></h1>
+      <p>Each community is tailored to your journey... pick the one that speaks to you.</p>
+    </div>
+
+    <div class="grid">
+      <a class="page-card" href="/healing-seekers">
+        <div class="dot" style="background:#7c956b"></div>
+        <h3>Healing Seekers</h3>
+        <p>Holistic healing protocols blending Ayurveda, chiropractic, and functional medicine.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+      <a class="page-card" href="/ayurveda-made-easy">
+        <div class="dot" style="background:#c8a96e"></div>
+        <h3>Ayurveda Made Easy</h3>
+        <p>Simple Ayurvedic protocols for digestion, energy, and symptom relief... no jargon.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+      <a class="page-card" href="/thomas-chiropractic">
+        <div class="dot" style="background:#5b8a9a"></div>
+        <h3>Thomas Chiropractic</h3>
+        <p>Root-cause chiropractic care for migraines, neck pain, and brain-brainstem health.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+      <a class="page-card" href="/thomas-ayurveda">
+        <div class="dot" style="background:#8b6b4a"></div>
+        <h3>Thomas Ayurveda</h3>
+        <p>Clinical Ayurvedic protocols for blood sugar, fatigue, and women over 50.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+      <a class="page-card" href="/helen-mary-thomas">
+        <div class="dot" style="background:#9b6b8a"></div>
+        <h3>Reverse Aging</h3>
+        <p>Anti-aging protocols blending Ayurveda, breathwork, and functional nutrition.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+      <a class="page-card" href="/life-vessel">
+        <div class="dot" style="background:#6b8a7c"></div>
+        <h3>Life Vessel of Nor Cal</h3>
+        <p>Sensory restoration... smell, taste, and sinus health through ancient healing.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+      <a class="page-card" href="/heartblog">
+        <div class="dot" style="background:#a06b6b"></div>
+        <h3>Heal Your Heart</h3>
+        <p>Grief lives in your body... gentle protocols for emotional and physical healing.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+      <a class="page-card" href="/affiliates">
+        <div class="dot" style="background:#6b7c8a"></div>
+        <h3>Affiliate Partners</h3>
+        <p>Share healing wisdom and earn... join the Healing Intelligence affiliate program.</p>
+        <div class="arrow">Join free &rarr;</div>
+      </a>
+    </div>
+
+    <div class="footer">
+      &copy; 2026 Dr. Helen Thomas D.C. &middot; <a href="https://AyurvedaSutra.substack.com" target="_blank">AyurvedaSutra.substack.com</a>
+      <br/>Self-care is healthcare for ALL
+    </div>
+  </div>
+</body>
+</html>

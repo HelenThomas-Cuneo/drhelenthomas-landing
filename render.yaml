@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: drhelenthomas-landing
+    runtime: node
+    startCommand: node server.js
+    envVars:
+      - key: AWEBER_CLIENT_ID
+        sync: false
+      - key: AWEBER_CLIENT_SECRET
+        sync: false
+      - key: AWEBER_ACCESS_TOKEN
+        sync: false
+      - key: AWEBER_REFRESH_TOKEN
+        sync: false
