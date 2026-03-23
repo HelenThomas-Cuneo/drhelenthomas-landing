@@ -165,6 +165,114 @@ const PAGES = {
   },
 };
 
+// ── Welcome email builder ─────────────────────────────────────────
+function buildWelcomeEmail(listName, ebookTitle, ebookUrl, symptomLine, slug) {
+  const subject = `Welcome to ${listName}... your free eBook is inside`;
+
+  const htmlBody = `<!DOCTYPE html>
+<html><body style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #2d2d2d; line-height: 1.8;">
+  <p style="font-size: 18px; color: #5a7a48; font-style: italic;">${symptomLine}</p>
+  <p>Hi there,</p>
+  <p>I'm Dr. Helen Thomas D.C.... and I'm so glad you're here.</p>
+  <p>For over 30 years, I've been helping people heal using Ayurveda, chiropractic care, and functional medicine. Your body already knows how to heal... it just needs the right support.</p>
+  <p>As a thank you for joining, here's your free eBook:</p>
+  <div style="text-align: center; margin: 30px 0;">
+    <a href="${ebookUrl}" style="background-color: #5a7a48; color: white; padding: 16px 32px; text-decoration: none; border-radius: 8px; font-size: 18px; font-weight: bold; display: inline-block;">Download "${ebookTitle}"</a>
+  </div>
+  <p>This isn't just another health guide... it's the same protocol I use with my patients.</p>
+  <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;" />
+  <p><strong>What's coming next:</strong></p>
+  <ul style="padding-left: 20px;">
+    <li>Weekly healing protocols you can start tonight</li>
+    <li>Symptom-specific Ayurvedic remedies</li>
+    <li>Breathwork and movement techniques</li>
+    <li>Early access to new eBooks and resources</li>
+  </ul>
+  <p>For my latest deep-dive articles:</p>
+  <div style="text-align: center; margin: 24px 0;">
+    <a href="https://AyurvedaSutra.substack.com" style="background-color: #c8a96e; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; display: inline-block;">Read AyurvedaSutra on Substack</a>
+  </div>
+  <p>Self-care is healthcare for ALL.</p>
+  <p style="margin-top: 30px;">With warmth,<br/><strong>Dr. Helen Thomas D.C.</strong><br/>
+    <span style="color: #888; font-size: 14px;">Chiropractor &middot; Ayurvedic Practitioner</span></p>
+  <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;" />
+  <p style="font-size: 13px; color: #aaa; text-align: center;">
+    <a href="https://AyurvedaSutra.substack.com" style="color: #5a7a48;">AyurvedaSutra.substack.com</a> &middot;
+    <a href="https://drhelenthomas-landing.fly.dev/${slug}" style="color: #5a7a48;">Share with a friend</a></p>
+</body></html>`;
+
+  const textBody = `${symptomLine}
+
+Hi there,
+
+I'm Dr. Helen Thomas D.C. and I'm so glad you're here.
+
+Your body already knows how to heal... it just needs the right support.
+
+Your free eBook: "${ebookTitle}"
+Download: ${ebookUrl}
+
+Coming next: weekly protocols, Ayurvedic remedies, breathwork techniques, and early access to new eBooks.
+
+Latest articles: https://AyurvedaSutra.substack.com
+
+Self-care is healthcare for ALL.
+
+Dr. Helen Thomas D.C.`;
+
+  return { subject, htmlBody, textBody };
+}
+
+// Find page config by listId
+function findPageByListId(listId) {
+  for (const [slug, page] of Object.entries(PAGES)) {
+    if (page.listId === listId) return { slug, ...page };
+  }
+  return null;
+}
+
+// Send welcome email to new subscriber (fire-and-forget, non-blocking)
+async function sendWelcomeEmail(token, listId) {
+  const page = findPageByListId(listId);
+  if (!page || !page.ebook) return;
+
+  const { subject, htmlBody, textBody } = buildWelcomeEmail(
+    page.title, page.ebook.title, page.ebook.url, page.symptomHook, page.slug
+  );
+
+  try {
+    // Create draft broadcast
+    const res = await fetch(`${AWEBER_API}/accounts/${ACCOUNT_ID}/lists/${listId}/broadcasts`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        subject, body_html: htmlBody, body_text: textBody,
+        click_tracking_enabled: "true", notify_on_send: "true",
+      }).toString(),
+    });
+
+    if (res.ok) {
+      const broadcast = await res.json();
+      // Schedule to send in 1 minute
+      const scheduleTime = new Date(Date.now() + 60 * 1000).toISOString();
+      await fetch(
+        `${AWEBER_API}/accounts/${ACCOUNT_ID}/lists/${listId}/broadcasts/${broadcast.broadcast_id}/schedule`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ scheduled_for: scheduleTime }).toString(),
+        }
+      );
+      console.log(`Welcome email scheduled for list ${listId}`);
+    }
+  } catch (err) {
+    console.error("Welcome email error:", err.message);
+  }
+}
+
 // ── Routes ────────────────────────────────────────────────────────
 
 app.get("/health", (req, res) => res.json({ status: "ok" }));
@@ -190,7 +298,9 @@ app.post("/api/subscribe", async (req, res) => {
     const data = await result.text();
 
     if (result.status === 201) {
-      res.json({ success: true, message: "You're in! Check your inbox." });
+      // New subscriber — send welcome email with lead magnet (non-blocking)
+      sendWelcomeEmail(token, list_id).catch(err => console.error("Welcome email failed:", err.message));
+      res.json({ success: true, message: "You're in! Check your inbox for your free eBook." });
     } else if (result.status === 400 && data.includes("already subscribed")) {
       res.json({ success: true, message: "You're already subscribed! We've got you covered." });
     } else if (result.status === 400 && data.includes("blocked")) {
