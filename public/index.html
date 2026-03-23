@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Helen Thomas — Healing Intelligence</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sage: #7c956b;
+      --sage-dark: #5a7a48;
+      --sage-light: #e8f0e4;
+      --warm: #f5efe6;
+      --cream: #faf8f4;
+      --text: #2d2d2d;
+      --text-light: #6b6b6b;
+      --gold: #c8a96e;
+      --gold-light: #f0e6d0;
+      --coral: #e07a5f;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated background ── */
+    .bg-orbs {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-orbs .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      animation: float 20s infinite ease-in-out;
+    }
+    .orb:nth-child(1) { width: 500px; height: 500px; background: var(--sage-light); top: -100px; right: -100px; }
+    .orb:nth-child(2) { width: 400px; height: 400px; background: var(--gold-light); bottom: -50px; left: -100px; animation-delay: -7s; }
+    .orb:nth-child(3) { width: 300px; height: 300px; background: #e8d8f0; top: 50%; left: 50%; animation-delay: -14s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding: 40px 0 20px;
+    }
+    .header .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      animation: fadeDown 0.6s ease-out;
+    }
+    .badge svg { width: 14px; height: 14px; }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 10px 0 40px;
+      animation: fadeUp 0.8s ease-out;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage-dark);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease-out 0.2s both;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    /* ── Form ── */
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    .input-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #bbb;
+      pointer-events: none;
+    }
+    input[type="email"], input[type="text"] {
+      width: 100%;
+      padding: 14px 14px 14px 44px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid #e8e8e8;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--cream);
+    }
+    input:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 4px rgba(124, 149, 107, 0.1);
+    }
+
+    /* ── Platform pills ── */
+    .platforms-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .platform-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 2px solid #e8e8e8;
+      border-radius: 100px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      user-select: none;
+      background: white;
+    }
+    .platform-pill:hover {
+      border-color: var(--sage);
+      background: var(--sage-light);
+    }
+    .platform-pill.selected {
+      border-color: var(--sage);
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+    .platform-pill .check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .platform-pill.selected .check {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+    .platform-pill.selected .check svg {
+      display: block;
+    }
+    .platform-pill .check svg {
+      display: none;
+      width: 12px;
+      height: 12px;
+      color: white;
+    }
+
+    .select-all-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .select-all-btn {
+      font-size: 0.82rem;
+      color: var(--sage-dark);
+      cursor: pointer;
+      font-weight: 600;
+      background: none;
+      border: none;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ── Submit button ── */
+    .submit-btn {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--sage);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .submit-btn:hover {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(124, 149, 107, 0.35);
+    }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .submit-btn .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin: 0 auto;
+    }
+    .submit-btn.loading .btn-text { display: none; }
+    .submit-btn.loading .spinner { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Feedback ── */
+    .feedback {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 16px;
+      animation: fadeUp 0.3s ease-out;
+    }
+    .feedback.success {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+    }
+    .feedback.error {
+      display: block;
+      background: #fce4ec;
+      color: #c62828;
+      border: 1px solid #f8bbd0;
+    }
+
+    /* ── Trust signals ── */
+    .trust {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 20px;
+      animation: fadeUp 0.8s ease-out 0.4s both;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+    .trust-item svg { width: 14px; height: 14px; color: var(--sage); }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 40px 0 30px;
+      font-size: 0.8rem;
+      color: #aaa;
+      animation: fadeUp 0.8s ease-out 0.5s both;
+    }
+    .footer a {
+      color: var(--sage);
+      text-decoration: none;
+    }
+
+    /* ── Success overlay ── */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.95);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      animation: fadeIn 0.4s ease-out;
+    }
+    .success-overlay.show { display: flex; }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: var(--sage);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      animation: popIn 0.5s ease-out 0.2s both;
+    }
+    .success-icon svg { width: 40px; height: 40px; color: white; }
+    .success-overlay h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      animation: fadeUp 0.5s ease-out 0.3s both;
+    }
+    .success-overlay p {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      animation: fadeUp 0.5s ease-out 0.4s both;
+    }
+    .success-overlay .back-btn {
+      margin-top: 24px;
+      padding: 12px 28px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border: none;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      animation: fadeUp 0.5s ease-out 0.5s both;
+    }
+
+    /* ── Loading skeleton ── */
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 100px;
+      height: 42px;
+      width: 140px;
+      display: inline-block;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      70% { transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 28px 20px; }
+      .trust { flex-direction: column; align-items: center; gap: 10px; }
+      .platforms-grid { gap: 8px; }
+      .platform-pill { font-size: 0.82rem; padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-icon">
+      <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h2>You're In!</h2>
+    <p>Check your inbox for a welcome message.</p>
+    <button class="back-btn" onclick="resetForm()">Subscribe to another list</button>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="badge">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg>
+        Dr. Helen Thomas D.C.
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Your Body Knows<br/>How to <em>Heal</em></h1>
+      <p>Get my latest medical insights on Ayurveda, chiropractic care, and functional healing... delivered to the platform you love most.</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+      <div class="card-title">Join the Healing Intelligence Community</div>
+      <div class="card-sub">Choose your preferred platform below... we'll send you the good stuff.</div>
+
+      <form id="subscribeForm" onsubmit="handleSubmit(event)">
+        <!-- Name -->
+        <div class="form-group">
+          <label>Your Name (optional)</label>
+          <div class="input-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0"/></svg>
+            <input type="text" id="nameInput" placeholder="Dr. Wonderful You" />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            <input type="email" id="emailInput" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <!-- Platform Selection -->
+        <div class="form-group">
+          <div class="select-all-row">
+            <label style="margin-bottom:0">Choose Your Platform</label>
+            <button type="button" class="select-all-btn" onclick="toggleAll()">Select All</button>
+          </div>
+          <div class="platforms-grid" id="platformsGrid">
+            <!-- Loading skeletons -->
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn" disabled>
+          <span class="btn-text">Subscribe Now</span>
+          <div class="spinner"></div>
+        </button>
+
+        <div class="feedback" id="feedback"></div>
+      </form>
+    </div>
+
+    <!-- Trust Signals -->
+    <div class="trust">
+      <div class="trust-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        No spam, ever
+      </div>
+      <div class="trust-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+        Unsubscribe anytime
+      </div>
+      <div class="trust-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+        Free medical insights
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      &copy; 2026 Dr. Helen Thomas D.C. &middot; <a href="https://AyurvedaSutra.substack.com" target="_blank">AyurvedaSutra.substack.com</a>
+    </div>
+
+  </div>
+
+  <script>
+    let listsData = [];
+    let accountId = null;
+    let selectedLists = new Set();
+
+    // ── Load AWeber lists ──
+    async function loadLists() {
+      try {
+        const res = await fetch("/api/lists");
+        const data = await res.json();
+
+        if (data.error) throw new Error(data.error);
+
+        accountId = data.accountId;
+        listsData = data.lists;
+
+        const grid = document.getElementById("platformsGrid");
+        grid.innerHTML = "";
+
+        listsData.forEach((list) => {
+          const pill = document.createElement("div");
+          pill.className = "platform-pill";
+          pill.dataset.id = list.id;
+          pill.innerHTML = `
+            <span class="check">
+              <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>${list.name}</span>
+          `;
+          pill.addEventListener("click", () => togglePill(pill, list.id));
+          grid.appendChild(pill);
+        });
+
+        document.getElementById("submitBtn").disabled = false;
+      } catch (err) {
+        console.error("Failed to load lists:", err);
+        document.getElementById("platformsGrid").innerHTML =
+          '<span style="color:#c62828;font-size:0.88rem;">Could not load platforms. Please refresh.</span>';
+      }
+    }
+
+    function togglePill(pill, id) {
+      if (selectedLists.has(id)) {
+        selectedLists.delete(id);
+        pill.classList.remove("selected");
+      } else {
+        selectedLists.add(id);
+        pill.classList.add("selected");
+      }
+    }
+
+    function toggleAll() {
+      const pills = document.querySelectorAll(".platform-pill");
+      const allSelected = selectedLists.size === listsData.length;
+
+      pills.forEach((pill) => {
+        const id = parseInt(pill.dataset.id);
+        if (allSelected) {
+          selectedLists.delete(id);
+          pill.classList.remove("selected");
+        } else {
+          selectedLists.add(id);
+          pill.classList.add("selected");
+        }
+      });
+    }
+
+    // ── Submit ──
+    async function handleSubmit(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("emailInput").value.trim();
+      const name = document.getElementById("nameInput").value.trim();
+      const feedback = document.getElementById("feedback");
+      const btn = document.getElementById("submitBtn");
+
+      feedback.className = "feedback";
+      feedback.style.display = "none";
+
+      if (!email) {
+        showFeedback("Please enter your email address.", "error");
+        return;
+      }
+
+      if (selectedLists.size === 0) {
+        showFeedback("Please select at least one platform.", "error");
+        return;
+      }
+
+      btn.classList.add("loading");
+      btn.disabled = true;
+
+      let successCount = 0;
+      let lastMessage = "";
+
+      for (const listId of selectedLists) {
+        try {
+          const res = await fetch("/api/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email,
+              name: name || undefined,
+              list_id: listId,
+              account_id: accountId,
+            }),
+          });
+
+          const data = await res.json();
+          if (data.success || res.ok) {
+            successCount++;
+            lastMessage = data.message;
+          } else {
+            showFeedback(data.error || "Something went wrong.", "error");
+          }
+        } catch (err) {
+          showFeedback("Network error. Please try again.", "error");
+        }
+      }
+
+      btn.classList.remove("loading");
+      btn.disabled = false;
+
+      if (successCount === selectedLists.size) {
+        document.getElementById("successOverlay").classList.add("show");
+      } else if (successCount > 0) {
+        showFeedback(`Subscribed to ${successCount} of ${selectedLists.size} lists. ${lastMessage}`, "success");
+      }
+    }
+
+    function showFeedback(msg, type) {
+      const el = document.getElementById("feedback");
+      el.textContent = msg;
+      el.className = `feedback ${type}`;
+    }
+
+    function resetForm() {
+      document.getElementById("successOverlay").classList.remove("show");
+      document.getElementById("emailInput").value = "";
+      document.getElementById("nameInput").value = "";
+      selectedLists.clear();
+      document.querySelectorAll(".platform-pill").forEach((p) => p.classList.remove("selected"));
+      document.getElementById("feedback").className = "feedback";
+    }
+
+    // ── Init ──
+    loadLists();
+  </script>
+
+</body>
+</html>
