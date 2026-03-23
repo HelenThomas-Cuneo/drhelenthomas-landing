@@ -77,6 +77,18 @@ async function aweberPost(endpoint, body) {
   return { status: res.status, data: await res.text() };
 }
 
+// ── eBook CTAs mapped to AWeber list topics ──────────────────────
+const EBOOKS = {
+  "thomas chiropractic": { title: "When Treatment Saves Your Life but Taxes Your Health", url: "https://drhelenthomasdc.mysamcart.com/checkout/when-treatment-saves-your-life-but-taxes-your-health-" },
+  "Healing Seekers": { title: "Just Tell Me What to Eat", url: "https://drhelenthomasdc.mysamcart.com/checkout/just-tell-me-what-to-eat" },
+  "Affiliates Account": { title: "Foodborne Wisdom", url: "https://drhelenthomasdc.mysamcart.com/checkout/foodborne-wisdom" },
+  "Ayurveda Made Easy": { title: "Healing with Kulthi", url: "https://drhelenthomasdc.mysamcart.com/checkout/healing-with-kulthi" },
+  "Helen Mary Thomas": { title: "Reverse Aging in 4 Bites a Day", url: "https://drhelenthomasdc.mysamcart.com/checkout/reverse-aging-in-4-bites-a-day-the-natural-shortcut-to-feeling-younger-and-thinking-clearer" },
+  "Llfe Vessel of Nor Cal": { title: "Smell and Taste Loss: Ayurveda Healthy Practices", url: "https://drhelenthomasdc.mysamcart.com/checkout/smell-and-taste-loss-ayurveda-healthy-practices" },
+  "heartBlog": { title: "Grief Makes You Fat", url: "https://drhelenthomasdc.mysamcart.com/checkout/grief-makes-you-fat" },
+  "Thomas Ayurveda": { title: "17 Early Warning Signs of Diabetes You're Ignoring", url: "https://drhelenthomasdc.mysamcart.com/checkout/17-early-warning-signs-of-diabetes-youre-ignoring" },
+};
+
 // ── Routes ────────────────────────────────────────────────────────
 
 // Health check
@@ -94,6 +106,7 @@ app.get("/api/lists", async (req, res) => {
       name: l.name,
       subscribers_count: l.total_subscribers_count,
       self_link: l.self_link,
+      ebook: EBOOKS[l.name] || null,
     }));
 
     res.json({ accountId, lists: formatted });
@@ -129,11 +142,13 @@ app.post("/api/subscribe", async (req, res) => {
 
     if (result.status === 201) {
       res.json({ success: true, message: "You're in! Check your inbox." });
-    } else if (result.status === 400 && result.data.includes("already")) {
+    } else if (result.status === 400 && result.data.includes("already subscribed")) {
       res.json({ success: true, message: "You're already subscribed! We've got you covered." });
+    } else if (result.status === 400 && result.data.includes("blocked")) {
+      res.status(400).json({ error: "That email address can't be used. Please try a different one." });
     } else {
       console.error("Subscribe error:", result.status, result.data);
-      res.status(result.status).json({
+      res.status(400).json({
         error: "Something went wrong. Please try again.",
       });
     }

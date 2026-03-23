@@ -395,6 +395,38 @@
       font-family: inherit;
       animation: fadeUp 0.5s ease-out 0.5s both;
     }
+    .success-overlay .ebook-cta {
+      margin-top: 16px;
+      padding: 14px 28px;
+      background: var(--sage);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-block;
+      animation: fadeUp 0.5s ease-out 0.45s both;
+      transition: background 0.2s;
+    }
+    .success-overlay .ebook-cta:hover { background: var(--sage-dark); }
+    .success-overlay .ebook-title {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-top: 8px;
+      animation: fadeUp 0.5s ease-out 0.5s both;
+    }
+
+    /* ── eBook banner in pills ── */
+    .ebook-tag {
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
 
     /* ── Loading skeleton ── */
     .skeleton {
@@ -453,6 +485,7 @@
     </div>
     <h2>You're In!</h2>
     <p>Check your inbox for a welcome message.</p>
+    <div id="ebookOffer"></div>
     <button class="back-btn" onclick="resetForm()">Subscribe to another list</button>
   </div>
 
@@ -565,11 +598,12 @@
           const pill = document.createElement("div");
           pill.className = "platform-pill";
           pill.dataset.id = list.id;
+          const ebookLabel = list.ebook ? `<span class="ebook-tag">+ Free eBook</span>` : '';
           pill.innerHTML = `
             <span class="check">
               <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </span>
-            <span>${list.name}</span>
+            <span>${list.name}${ebookLabel}</span>
           `;
           pill.addEventListener("click", () => togglePill(pill, list.id));
           grid.appendChild(pill);
@@ -666,6 +700,21 @@
       btn.disabled = false;
 
       if (successCount === selectedLists.size) {
+        // Show eBook CTA for the first selected list that has one
+        const ebookDiv = document.getElementById("ebookOffer");
+        let ebookShown = false;
+        for (const listId of selectedLists) {
+          const list = listsData.find(l => l.id === listId);
+          if (list && list.ebook) {
+            ebookDiv.innerHTML = `
+              <a class="ebook-cta" href="${list.ebook.url}" target="_blank">Get Your Free eBook</a>
+              <div class="ebook-title">"${list.ebook.title}"</div>
+            `;
+            ebookShown = true;
+            break;
+          }
+        }
+        if (!ebookShown) ebookDiv.innerHTML = '';
         document.getElementById("successOverlay").classList.add("show");
       } else if (successCount > 0) {
         showFeedback(`Subscribed to ${successCount} of ${selectedLists.size} lists. ${lastMessage}`, "success");
